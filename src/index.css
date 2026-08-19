@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@font-face {
+	font-family: 'Inter';
+	src: url('/assets/module-e/fonts/inter.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: block;
+}
+
+@theme {
+	--font-sans: 'Inter', system-ui, sans-serif;
+	--color-kiosk: #061620;
+	--color-panel: #0d2a38;
+	--color-accent: #3de0c8;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	background: radial-gradient(circle at 50% 0%, #10394a, #030b12 70%);
+	font-family: 'Inter', system-ui, sans-serif;
+	color: #e8f6fa;
+}
+
+#print-area {
+	position: fixed;
+	top: 0;
+	left: -10000px;
+}
+
+@media print {
+	body * {
+		visibility: hidden;
+	}
+	#print-area,
+	#print-area * {
+		visibility: visible;
+	}
+	#print-area {
+		left: 0;
+		width: 100%;
+		display: grid;
+		place-items: center;
+	}
+	#print-area img {
+		width: 100%;
+		max-width: 900px;
+	}
+}
